@@ -59,6 +59,8 @@ class workorder(Base):
     content = Column(VARCHAR(255))
     ownerId = Column(Integer, ForeignKey('owner.id'), nullable=False)
 
-engine = create_engine('mysql+mysqlconnector://root:@localhost:3306/ecbattery',echo=True)
+engine = create_engine('sqlite:///ecbattery.db', echo=True, connect_args={'check_same_thread': False})
 DBSession = sessionmaker(bind=engine)
 db = DBSession()
+
+Base.metadata.create_all(engine)
